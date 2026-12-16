@@ -34,7 +34,12 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "predeploy": "npx expo export --platform web && node -e \"require('fs').writeFileSync('dist/.nojekyll','')\"",
+    "deploy": "gh-pages -d dist -t"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
 }
