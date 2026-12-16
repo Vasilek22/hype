@@ -6,15 +6,11 @@ import { AuthProvider } from './contexts/AuthContext'
 import RootNavigator from './navigation/RootNavigator'
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
+  useFonts({
     ...Ionicons.font,
     ...MaterialCommunityIcons.font,
     ...FontAwesome5.font,
   })
-
-  if (!fontsLoaded) {
-    return null
-  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
